@@ -1,0 +1,76 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartStock | Stock History</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="dashboard-header">
+        <h1>SmartStock</h1>
+        <nav>
+            <a href="products.html">Products</a>
+            <a href="billing.html">Billing</a>
+            <a href="bills.html">Bills</a>
+            <a href="stock-history.html">Stock History</a>
+            <a href="reports.html">Reports</a>
+            <button onclick="logoutUser()">Logout</button>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <h2>Stock Management</h2>
+        <p>Update inventory and monitor stock changes.</p>
+
+        <section class="product-form">
+            <h3>Add Stock</h3>
+
+            <form id="stockForm">
+
+                <label for="stockProduct">Select Product</label>
+                <select id="stockProduct" required>
+                    <option value="">Select Product</option>
+                </select>
+
+                <label for="stockQuantity">Quantity to Add</label>
+                <input type="number" id="stockQuantity"
+                    min="1" step="1" required>
+
+                <label for="stockReason">Reason</label>
+                <input type="text" id="stockReason"
+                    placeholder="Example: New stock purchase" required>
+
+                <button type="submit">Add Stock</button>
+
+                <p id="stockMessage"></p>
+            </form>
+        </section>
+
+        <section class="product-list">
+            <h3>Stock History</h3>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product ID</th>
+                            <th>Change</th>
+                            <th>Reason</th>
+                            <th>Date & Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stockHistoryBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/stock-history.js"></script>
+</body>
+</html>
+```
